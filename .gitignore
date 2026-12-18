@@ -1,0 +1,5 @@
+.env
+node_modules/
+server-backup.js
+gemini-error.log
+.vscode/

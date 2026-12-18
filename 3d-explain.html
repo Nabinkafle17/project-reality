@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT REALITY | 3D Explainer</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #080f1e;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 6%;
+    border-bottom: 1px solid #263449;
+}
+
+.logo {
+    color: #60a5fa;
+    font-weight: bold;
+    font-size: 21px;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    border: 1px solid #475569;
+    padding: 10px 17px;
+    border-radius: 9px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.viewer, .explanation {
+    background: #111c30;
+    border: 1px solid #263449;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.viewer {
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.scene {
+    width: 220px;
+    height: 220px;
+    display: grid;
+    place-items: center;
+    perspective: 700px;
+}
+
+.object {
+    font-size: 125px;
+    cursor: pointer;
+    transition: transform .4s;
+    animation: float 3s ease-in-out infinite;
+    user-select: none;
+}
+
+.object:hover {
+    transform: rotateY(35deg) rotateX(20deg) scale(1.12);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+select, button {
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid #475569;
+    background: #1e293b;
+    color: white;
+    font-size: 15px;
+}
+
+select {
+    width: 100%;
+    margin: 15px 0;
+}
+
+button {
+    cursor: pointer;
+    background: #2563eb;
+    border: none;
+}
+
+button:hover {
+    background: #3b82f6;
+}
+
+.explanation p {
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+@media(max-width: 750px) {
+    .workspace { grid-template-columns: 1fr; }
+    header { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PROJECT REALITY</div>
+    <a class="back" href="classroom.html">← Back to Classroom</a>
+</header>
+
+<main>
+    <h1>3D Explainer</h1>
+    <p class="subtitle">
+        Explore concepts. Rotate objects. Understand the world through interactive learning.
+    </p>
+
+    <div class="workspace">
+
+        <section class="viewer">
+            <h2 id="objectTitle">Explore the Solar System</h2>
+
+            <div class="scene">
+                <div class="object" id="object">🌍</div>
+            </div>
+
+            <p class="subtitle">Move your mouse over the object to explore.</p>
+        </section>
+
+        <section class="explanation">
+            <h2>Learning Explorer</h2>
+
+            <label for="topic">Choose a topic</label>
+
+            <select id="topic" onchange="changeTopic()">
+                <option value="earth">Planet Earth</option>
+                <option value="heart">Human Heart</option>
+                <option value="atom">Atom</option>
+                <option value="moon">Moon</option>
+                <option value="sun">Sun</option>
+            </select>
+
+            <h3 id="topicTitle">Planet Earth</h3>
+
+            <p id="topicDescription">
+                Earth is our home planet. It has land, oceans and an atmosphere.
+                It supports life and moves around the Sun.
+            </p>
+
+            <button onclick="rotateObject()">Rotate Object ↻</button>
+        </section>
+
+    </div>
+</main>
+
+<script>
+const topics = {
+    earth: {
+        icon: "🌍",
+        title: "Planet Earth",
+        description: "Earth is our home planet. It has land, oceans and an atmosphere. It supports life and moves around the Sun."
+    },
+    heart: {
+        icon: "❤️",
+        title: "Human Heart",
+        description: "The human heart is a muscular organ. It pumps blood throughout the body and helps deliver oxygen to our organs."
+    },
+    atom: {
+        icon: "⚛️",
+        title: "Atom",
+        description: "An atom is a basic unit of matter. It contains protons, neutrons and electrons."
+    },
+    moon: {
+        icon: "🌕",
+        title: "Moon",
+        description: "The Moon is Earth's natural satellite. It orbits Earth and reflects light from the Sun."
+    },
+    sun: {
+        icon: "☀️",
+        title: "Sun",
+        description: "The Sun is a star at the centre of our solar system. It provides the light and energy that support life on Earth."
+    }
+};
+
+let rotation = 0;
+
+function changeTopic() {
+    const selected = document.getElementById("topic").value;
+    const data = topics[selected];
+
+    document.getElementById("object").textContent = data.icon;
+    document.getElementById("objectTitle").textContent = data.title;
+    document.getElementById("topicTitle").textContent = data.title;
+    document.getElementById("topicDescription").textContent = data.description;
+
+    rotation = 0;
+    document.getElementById("object").style.transform = "rotateY(0deg)";
+}
+
+function rotateObject() {
+    rotation += 90;
+    document.getElementById("object").style.transform =
+        `rotateY(${rotation}deg) rotateX(15deg)`;
+}
+</script>
+
+</body>
+</html>

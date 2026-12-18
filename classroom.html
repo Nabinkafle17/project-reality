@@ -1,0 +1,1094 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080f1e">
+<title>PROJECT REALITY | AI Learning</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#080f1e;--panel:#111d31;--panel2:#17263d;--border:#2d405b;--blue:#3b82f6;--blue2:#60a5fa;--text:#f8fafc;--muted:#94a3b8}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh;font-size:14px}
+button,textarea,select{font-family:inherit}
+button{background:#2563eb;color:white;border:1px solid transparent;padding:9px 14px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:600;transition:.2s}
+button:hover{background:#3b82f6;transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #60a5fa;outline-offset:3px}
+textarea{width:100%;min-height:90px;background:#0d1729;border:1px solid #334155;border-radius:10px;outline:none;color:white;font-size:14px;resize:vertical;padding:12px}
+textarea:focus{border-color:#60a5fa}
+textarea::placeholder{color:#8291a8}
+
+/* HEADER */
+header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26344b;position:relative;z-index:20;background:#0b1425}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{color:#60a5fa;font-size:19px;font-weight:800;letter-spacing:.8px}
+.header-right{display:flex;align-items:center;gap:9px}
+.header-link{color:#cbd5e1;background:transparent;border:1px solid #334155;padding:8px 12px;border-radius:8px}
+.header-link:hover{background:#26364d}
+.header-link.active{background:#1d4ed8;color:white;border-color:#3b82f6}
+.menu-wrap{position:relative}
+.menu-button{background:#26364d;padding:7px 12px;font-size:19px;min-width:39px}
+.menu-panel{display:none;position:absolute;right:0;top:46px;width:200px;background:#172033;border:1px solid #334155;border-radius:12px;padding:8px;box-shadow:0 15px 35px #0009;z-index:100}
+.menu-panel.open{display:block}
+.menu-panel button{display:block;width:100%;text-align:left;background:transparent;margin:2px 0;color:#e2e8f0;padding:9px 11px}
+.menu-panel button:hover{background:#26364d;transform:none}
+.menu-panel .logout{border-top:1px solid #334155;margin-top:8px;padding-top:12px;color:#fca5a5}
+body.classroom-mode header{display:none}
+
+/* HOME INTRO */
+main{max-width:900px;margin:75px auto;padding:22px;text-align:center}
+h1{font-size:36px;line-height:1.15;letter-spacing:-1px;margin:12px 0}
+.hero-highlight{color:#60a5fa}
+.subtitle{color:#94a3b8;font-size:14px;line-height:1.7;margin-bottom:32px}
+.note{color:#94a3b8;text-align:center;margin:20px auto 5px;font-size:11px;letter-spacing:.5px}
+.search-box,.lesson-card{background:#111d31;border:1px solid #2d405b;border-radius:17px;padding:16px}
+
+/* COMPOSERS */
+.home-composer{padding:6px 11px 5px;border-radius:16px;text-align:left;max-width:790px;width:100%;margin:0 auto;background:#172033;border:1px solid #40536e;box-shadow:0 10px 28px #0003}
+.home-composer:focus-within{border-color:#3b82f6;box-shadow:0 0 0 3px #3b82f622,0 10px 28px #0003}
+.home-composer textarea{display:block;width:100%;height:35px;min-height:35px;max-height:110px;overflow-y:auto;padding:7px 5px;background:transparent;border:none;outline:none;resize:none;font-size:14px;line-height:1.45}
+.home-composer textarea:focus{border:none}
+.composer-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.composer-left{display:flex;gap:7px;align-items:center;margin-left:auto}
+.composer-mic,.composer-send,.composer-attach{width:30px;height:30px;padding:0;margin:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.composer-mic,.composer-attach{background:#26364d;border:1px solid #475569}
+.composer-mic:hover,.composer-attach:hover{background:#354963}
+.composer-mic.recording{background:#b91c1c;border-color:#ef4444}
+.composer-send{background:#2563eb;font-size:19px}
+.voice-help{font-size:10px;color:#94a3b8;margin-top:8px;text-align:left;min-height:14px}
+.home-composer .voice-help{margin:5px 0 0;font-size:10px;min-height:11px}
+.file-name{font-size:10px;color:#94a3b8;margin-top:6px}
+#photoInput,#fileInput{display:none}
+.plus-wrap{position:relative}
+.plus-menu{display:none;position:absolute;bottom:43px;left:0;width:135px;background:#172033;border:1px solid #475569;border-radius:10px;padding:6px;z-index:30;box-shadow:0 8px 20px #0008}
+.plus-menu.open{display:block}
+.plus-menu button{display:block;width:100%;margin:2px 0;text-align:left;padding:8px;border-radius:7px;background:transparent;font-size:11px}
+.plus-menu button:hover{background:#26364d;transform:none}
+.home-features{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-top:10px;
+  margin-bottom:0;
+}.feature-pill{color:#cbd5e1;border:1px solid #263b57;background:#101b2d;border-radius:30px;padding:7px 12px;font-size:10px}
+
+/* HOME CHAT */
+#homeChat{display:none;max-width:960px;width:100%;height:calc(100dvh - 65px);min-height:0;margin:0 auto;padding:10px 20px 0;flex-direction:column;overflow:hidden}
+#homeChat.active{display:flex}
+.home-chat-heading{text-align:center;color:#60a5fa;font-size:13px;font-weight:700;padding:5px 0 8px;flex-shrink:0}
+#homeChatMessages{width:100%;max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:15px;flex:1;min-height:0;overflow-y:auto;padding:12px 8px 24px;scrollbar-color:#475569 transparent;scrollbar-width:thin}
+
+.home-chat-bottom{
+  width:100%;
+  max-width:820px;
+  margin:0 auto;
+padding:8px 16px calc(30px + env(safe-area-inset-bottom));  flex:0 0 auto;
+  background:var(--bg);
+  position:relative;
+  z-index:5;
+}
+
+.home-chat-bottom .home-composer{
+  max-width:760px;
+  width:100%;
+  margin:0 auto;
+  padding:7px 12px;
+  border-radius:22px;
+  box-shadow:0 8px 28px #0004;
+  border:1px solid #ffffff18;
+}
+
+.home-chat-bottom .home-composer textarea{
+  height:36px;
+  min-height:36px;
+  max-height:110px;
+  padding:7px 5px;
+  font-size:14px;
+}
+
+.home-chat-bottom .composer-mic,
+.home-chat-bottom .composer-send{
+  width:32px;
+  height:32px;
+  font-size:14px;
+}
+
+.home-chat-bottom .composer-send{
+  font-size:19px;
+}
+
+.home-chat-bottom .file-name,
+.home-chat-bottom .voice-help{
+  padding-left:8px;
+}
+
+
+.home-message{max-width:88%;padding:10px 13px;line-height:1.65;overflow-wrap:anywhere;font-size:14px}
+.home-user-message{align-self:flex-end;color:white;background:#17263d;border:1px solid #2d405b;border-radius:15px 15px 3px 15px}
+
+.home-assistant-group{
+  align-self:flex-start;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
+.home-assistant-message{
+  width:100%;
+  color:#e2e8f0;
+  padding:3px 3px 0;
+  margin:0;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+.home-actions{
+  display:flex;
+  align-items:center;
+  gap:3px;
+  flex-wrap:wrap;
+  padding:0 3px;
+  margin-top:-10px;
+  margin-bottom:0;
+}
+.home-actions button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:auto;
+  height:22px;
+  padding:2px 4px;
+  margin:0;
+  background:transparent;
+  border:0;
+  color:#94a3b8;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:500;
+}
+
+.home-actions button:hover{background:#26364d;color:white;transform:none}
+.home-actions button.active{color:#60a5fa}
+.home-actions .explain-button{color:#3b82f6}
+.home-actions .explain-button:hover{color:#60a5fa;background:#26364d}
+.home-actions svg{
+  width:12px;
+  height:12px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+
+/* CLASSROOM AND 3D */
+#lesson,#threeDExplainer{display:none;max-width:1450px;width:100%;margin:0 auto;padding:15px 18px 30px}
+.back-row{margin:0 0 12px;text-align:left}
+.back-row button{font-size:11px;padding:8px 13px}
+.lesson-card{padding:13px}
+.bottom-back{display:flex;justify-content:center;margin:20px 0 4px}
+.bottom-back button{min-width:180px;padding:11px 18px}
+
+/* TEACHER */
+.teacher{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0;padding:7px;margin:0 auto 8px;width:100%;text-align:center;position:relative;z-index:15;transition:all .3s ease}
+.teacher-stage{width:100%;height:clamp(360px,52vh,530px);min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#314d70 0%,#1a304e 55%,#101b30 100%);border:1px solid #526b8b;border-radius:14px;margin:0;padding:8px 65px 7px 10px;position:relative;gap:3px;transition:height .3s ease,border-radius .3s ease}
+.human-avatar{position:relative;width:220px;height:260px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transform:scale(.9);transform-origin:center center;margin:0;transition:transform .3s ease}
+.avatar-body{position:absolute;bottom:-48px;width:230px;height:150px;background:linear-gradient(120deg,#dce6f1,#a9bfd5);border-radius:100px 100px 0 0}
+.avatar-shirt{position:absolute;bottom:-48px;width:100px;height:120px;background:#e8eef5;clip-path:polygon(0 0,50% 35%,100% 0,100% 100%,0 100%);z-index:2}
+.avatar-neck{position:absolute;bottom:100px;width:48px;height:55px;background:#c58e70;border-radius:12px;z-index:3}
+.avatar-head{position:absolute;top:25px;width:112px;height:145px;background:linear-gradient(110deg,#d9a17f,#c78b6d);border-radius:48% 48% 45% 45%;z-index:4;box-shadow:inset -8px 0 12px #0002}
+.avatar-hair{position:absolute;top:17px;width:116px;height:65px;background:#252b35;border-radius:55% 55% 25% 25%;z-index:5}
+.avatar-hair:after{content:"";position:absolute;top:33px;left:3px;width:15px;height:52px;background:#252b35;border-radius:0 0 10px 10px}
+.avatar-eyes{position:absolute;top:82px;left:78px;width:64px;display:flex;justify-content:space-between;z-index:6}
+.avatar-eyes span{width:9px;height:7px;background:#202a36;border-radius:50%}
+.avatar-nose{position:absolute;top:87px;left:105px;width:10px;height:20px;border-right:2px solid #5a302673;z-index:6}
+.avatar-mouth{position:absolute;top:119px;left:99px;width:22px;height:5px;background:#854c4c;border-radius:50%;z-index:6}
+.human-avatar.speaking .avatar-mouth{animation:talking .22s infinite alternate}
+.human-avatar.speaking{animation:gentleMovement 2s ease-in-out infinite}
+@keyframes talking{from{height:4px;width:20px}to{height:13px;width:17px}}
+@keyframes gentleMovement{0%,100%{transform:translateY(0) scale(.9)}50%{transform:translateY(-3px) scale(.9)}}
+.teacher-status{position:absolute;top:12px;left:14px;display:flex;align-items:center;gap:7px;padding:5px 8px;background:#101b30aa;border:1px solid #526b8b66;border-radius:20px;color:#cbd5e1;font-size:10px;z-index:8}
+.status-dot{width:7px;height:7px;flex-shrink:0;background:#64748b;border-radius:50%}
+.teacher-status.speaking .status-dot{background:#22c55e;box-shadow:0 0 10px #22c55e}
+.teacher-status.thinking .status-dot{background:#facc15}
+.teacher-status.listening .status-dot{background:#38bdf8}
+.teacher-controls{position:absolute;right:14px;bottom:12px;display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;z-index:10}
+.teacher-controls button{width:37px;height:37px;padding:0;margin:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;background:#26364d;border:1px solid #64748b;color:white}
+.teacher-controls button:hover{background:#2563eb;transform:none}
+.teacher.compact{position:fixed!important;top:12px!important;right:12px!important;left:auto!important;width:165px!important;max-width:165px!important;padding:3px!important;margin:0!important;border-radius:10px;z-index:80;box-shadow:0 12px 35px #0009}
+.teacher.compact .teacher-stage{height:140px!important;min-height:140px!important;border-radius:7px;padding:5px 30px 5px 5px;gap:2px}
+.teacher.compact .human-avatar{flex:0 0 52px;height:52px;width:220px;transform:scale(.25)!important}
+.teacher.compact .teacher-controls{right:5px;bottom:5px;gap:4px}
+.teacher.compact .teacher-controls button{width:22px;height:22px;font-size:9px}
+.teacher.compact .teacher-status{top:5px;left:7px;padding:3px 5px;gap:3px;font-size:7px}
+.teacher.compact .teacher-status .status-dot{width:5px;height:5px}
+.teacher-spacer{display:none;height:0}
+.teacher-spacer.active{display:block}
+
+/* CLASSROOM CONVERSATION */
+.explanation{background:transparent!important;padding:11px;border-radius:0;margin-top:8px;border:none!important;box-shadow:none!important}
+#lessonDescription{line-height:1.65;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:10px;min-height:260px;max-height:680px;overflow-y:auto;padding:9px 11px 16px;background:transparent;border:none;scrollbar-color:#475569 transparent;scrollbar-width:thin;scroll-behavior:smooth}
+#lessonDescription::-webkit-scrollbar{width:5px}
+#lessonDescription::-webkit-scrollbar-thumb{background:#475569;border-radius:10px}
+.chat-message{max-width:88%;padding:10px 13px;border-radius:12px;line-height:1.65;overflow-wrap:anywhere;font-size:14px}
+.student-message{align-self:flex-end;background:transparent;color:white;border:none;border-radius:0;padding:10px 13px}
+.teacher-response{align-self:flex-start;background:transparent;color:#e2e8f0;border:none;border-radius:0;width:100%;padding:0}
+.teacher-response .answer-content{cursor:pointer;background:transparent}
+.lesson-heading{display:block;color:#60a5fa;font-size:15px;font-weight:800;margin:12px 0 6px}
+.lesson-topic-title{color:#38bdf8;font-size:18px;font-weight:800;line-height:1.4;margin:5px 0 11px}
+.lesson-paragraph{margin:0 0 8px;color:#e2e8f0}
+.lesson-point{display:block;margin:6px 0;color:#e2e8f0;padding-left:5px}
+.assistant-message-group{align-self:flex-start;width:100%;max-width:100%;display:flex;flex-direction:column;gap:0}
+.assistant-message-group .teacher-response{width:100%;max-width:100%}
+.chat-actions,.fullscreen-actions{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.chat-actions{margin-top:-5px;margin-bottom:0;padding:0 3px;border:0}
+.fullscreen-actions{margin:12px auto;padding-top:10px;border-top:1px solid #38506d;max-width:900px}
+.chat-actions button,.fullscreen-actions button{display:inline-flex;align-items:center;justify-content:center;gap:2px;width:auto;height:23px;padding:1px 3px;margin:0;background:transparent;border:0;color:#94a3b8;border-radius:5px;font-size:10px;font-weight:500}
+.chat-actions button:hover,.fullscreen-actions button:hover{background:#26364d;color:white;transform:none}
+.chat-actions button.active,.fullscreen-actions button.active{color:#60a5fa}
+.chat-actions svg,.fullscreen-actions svg{width:12px;height:12px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chat-actions .explain-button,.fullscreen-actions .explain-button{width:auto;height:23px;padding:1px 3px;background:transparent;color:#93c5fd;font-size:10px;border:0}
+.follow-up{margin-top:13px}
+.follow-composer{max-width:790px;margin:0 auto}
+.follow-composer textarea{min-height:35px;height:35px;max-height:120px;resize:none}
+.fullscreen-answer{display:none;position:fixed;inset:0;z-index:100;background:#080f1e;overflow-y:auto;padding:20px}
+.fullscreen-answer.open{display:block}
+.fullscreen-top{position:sticky;top:0;background:#080f1e;padding:8px 0 14px;border-bottom:1px solid #26344b;z-index:2}
+.fullscreen-content{max-width:900px;margin:25px auto;background:#172033;border:1px solid #334155;border-radius:15px;padding:23px;line-height:1.75;font-size:14px;color:#e2e8f0;overflow-wrap:anywhere}
+.fullscreen-content h2{color:#60a5fa}
+
+/* 3D */
+.threeD-heading{text-align:center;padding:15px 10px 20px}
+.threeD-heading h1{font-size:31px}
+.threeD-heading p{color:#94a3b8;font-size:13px}
+.viewer{background:radial-gradient(circle at center,#263e5c,#0d1729);padding:30px;border-radius:18px;text-align:center;border:1px solid #475d7a;overflow:hidden}
+#threeDObject{font-size:125px;padding:35px;display:inline-block;transition:transform .5s ease;filter:drop-shadow(0 12px 15px #0005)}
+#threeDTopic{padding:12px;width:100%;border-radius:10px;background:#0d1729;color:white;border:1px solid #475569;font-size:14px}
+#threeDDescription{color:#cbd5e1;line-height:1.7;font-size:13px}
+.threeD-info{background:#101b30;padding:18px;border-radius:12px;margin-top:20px;border:1px solid #263b57}
+.threeD-info label{font-size:13px}
+.toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,15px);background:#26364d;color:white;border:1px solid #475569;padding:9px 16px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:0 8px 25px #0007}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+header{padding:13px 12px}
+.brand{gap:7px}
+.logo{font-size:13px;letter-spacing:.5px}
+.header-right{gap:4px}
+.header-link{padding:7px 8px;font-size:10px}
+.menu-button{padding:7px 10px;min-width:35px}
+main{margin:40px auto;padding:16px}
+h1{font-size:27px}
+.subtitle{font-size:12px}
+.home-composer{max-width:100%}
+#homeChat{height:calc(100dvh - 55px);padding:7px 12px 0}
+#homeChatMessages{padding:9px 5px 18px}
+.home-chat-bottom{padding:6px 0 12px}
+.home-message{max-width:95%;font-size:14px}
+#lesson,#threeDExplainer{padding:9px 8px 25px}
+.lesson-card{padding:9px}
+.teacher{max-width:100%}
+.teacher-stage{height:330px;min-height:330px}
+.human-avatar{transform:scale(.85)}
+.human-avatar.speaking{animation:gentleMovementMobile 2s ease-in-out infinite}
+@keyframes gentleMovementMobile{0%,100%{transform:translateY(0) scale(.85)}50%{transform:translateY(-3px) scale(.85)}}
+.teacher-controls{right:9px;bottom:9px}
+.teacher-controls button{width:32px;height:32px;font-size:12px}
+.chat-message{max-width:100%;width:100%;font-size:14px;padding:10px}
+#lessonDescription{max-height:62vh;min-height:220px;padding:8px}
+.explanation{padding:8px}
+.fullscreen-content{padding:16px}
+.chat-actions,.fullscreen-actions{gap:10px}
+.teacher.compact{top:8px!important;right:7px!important;width:125px!important;max-width:125px!important;padding:2px!important;border-radius:8px}
+.teacher.compact .teacher-stage{height:112px!important;min-height:112px!important;padding:4px 24px 4px 4px;border-radius:6px}
+.teacher.compact .human-avatar{flex:0 0 43px;height:43px;transform:scale(.22)!important}
+.teacher.compact .teacher-controls{right:3px;bottom:3px;gap:3px}
+.teacher.compact .teacher-controls button{width:19px;height:19px;font-size:8px}
+.teacher.compact .teacher-status{font-size:6px}
+#threeDObject{font-size:95px;padding:20px}
+.threeD-heading h1{font-size:26px}
+.viewer{padding:18px}
+}
+@media(max-width:380px){
+.logo{font-size:12px}
+.header-link{font-size:9px;padding:6px}
+.menu-button{min-width:31px}
+.chat-actions,.fullscreen-actions{gap:7px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="brand"><div class="logo">PROJECT REALITY</div></div>
+<div class="header-right">
+<button class="header-link" id="nav2D" onclick="showClassroom()">Classroom</button>
+<button class="header-link" id="nav3D" onclick="show3DExplainer()">3D Explainer</button>
+<div class="menu-wrap">
+<button class="menu-button" id="menuButton" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false">⋮</button>
+<div class="menu-panel" id="menuPanel">
+<button onclick="signIn()">Sign In</button>
+<button onclick="menuAction('Profile')">Profile</button>
+<button onclick="menuAction('Project')">Project</button>
+<button onclick="menuAction('Teachers')">Teachers</button>
+<button onclick="menuAction('Library')">Library</button>
+<button onclick="menuAction('Stories')">Stories</button>
+<button class="logout" onclick="menuAction('Logout')">Logout</button>
+</div>
+</div>
+</div>
+</header>
+
+<main id="home">
+<h1>Your World of <span class="hero-highlight">Learning</span></h1>
+<p class="subtitle">Ask anything. Learn everything. Experience knowledge.</p>
+<div class="search-box home-composer">
+<textarea id="topicInput" placeholder="Talk to your AI teacher..." rows="1" aria-label="Ask your AI teacher"></textarea>
+<div class="composer-actions"><div class="composer-left">
+<div class="plus-wrap">
+<button class="composer-attach" onclick="togglePlusMenu()" title="Add photo or file" aria-label="Add photo or file">＋</button>
+<div class="plus-menu" id="homePlusMenu">
+<button onclick="chooseHomePhoto()">▧ &nbsp; Photo</button>
+<button onclick="chooseHomeFile()">▤ &nbsp; File</button>
+</div>
+</div>
+<button id="homeMic" class="composer-mic" onclick="toggleVoiceInput('home')" title="Speak your question">🎙</button>
+<button id="startButton" class="composer-send" onclick="startHomeChat()" title="Send your question">↑</button>
+</div></div>
+<input type="file" id="photoInput" accept="image/*" onchange="showSelectedFile(this)">
+<input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt,.ppt,.pptx" onchange="showSelectedFile(this)">
+<p id="homeFileName" class="file-name"></p>
+<p id="homeVoiceHelp" class="voice-help"></p>
+</div>
+<div class="home-features">
+<span class="feature-pill">✦ AI Teacher</span>
+<span class="feature-pill">◉ Natural Voice</span>
+<span class="feature-pill">◇ Interactive Learning</span>
+<span class="feature-pill">✧ Personalized Education</span>
+</div>
+</main>
+
+<section id="homeChat">
+<div id="homeChatMessages"></div>
+<div class="home-chat-bottom">
+<div class="home-composer">
+<textarea id="homeFollowInput" placeholder="Ask a follow-up question..." rows="1" aria-label="Continue your Home conversation"></textarea>
+<div class="composer-actions"><div class="composer-left">
+<button id="homeFollowMic" class="composer-mic" onclick="toggleVoiceInput('homeFollow')" title="Speak your message">🎙</button>
+<button id="homeFollowSend" class="composer-send" onclick="sendHomeFollowUp()" title="Send your message">↑</button>
+</div></div>
+<p id="homeFollowVoiceHelp" class="voice-help"></p>
+</div>
+</div>
+</section>
+
+<section id="lesson">
+<div class="back-row"><button class="secondary" onclick="goBack()">← Back</button></div>
+<div class="lesson-card">
+<div class="teacher" id="teacherFrame">
+<div class="teacher-stage">
+<div id="teacherStatus" class="teacher-status"><span class="status-dot"></span><span id="teacherStatusText">Ready to talk</span></div>
+<div class="human-avatar" id="humanAvatar">
+<div class="avatar-body"></div><div class="avatar-shirt"></div><div class="avatar-neck"></div><div class="avatar-head"></div><div class="avatar-hair"></div><div class="avatar-eyes"><span></span><span></span></div><div class="avatar-nose"></div><div class="avatar-mouth"></div>
+</div>
+<div class="teacher-controls">
+<button type="button" onclick="stopSpeaking()" title="Stop Voice" aria-label="Stop Voice">■</button>
+<button type="button" id="teacherMic" class="composer-mic" onclick="toggleVoiceInput('follow')" title="Talk to your AI teacher" aria-label="Talk to your AI teacher">🎙</button>
+</div>
+</div>
+</div>
+<div class="teacher-spacer" id="teacherSpacer"></div>
+<div class="explanation"><div id="lessonDescription">Your conversation will appear here.</div></div>
+<div class="follow-up">
+<div class="search-box home-composer follow-composer">
+<textarea id="followUpInput" placeholder="Type to continue your conversation..." rows="1" aria-label="Continue your Classroom conversation"></textarea>
+<div class="composer-actions"><div class="composer-left">
+<button id="followMic" class="composer-mic" onclick="toggleVoiceInput('follow')" title="Speak your message">🎙</button>
+<button id="askButton" class="composer-send" onclick="askFollowUp()" title="Send your message">↑</button>
+</div></div>
+</div>
+<p id="followVoiceHelp" class="voice-help"></p>
+</div>
+</div>
+</section>
+
+<section id="threeDExplainer">
+<div class="back-row"><button class="secondary" onclick="goBack()">← Back</button></div>
+<div class="lesson-card">
+<div class="threeD-heading">
+<div>INTERACTIVE LEARNING</div>
+<h1>3D <span class="hero-highlight">Explainer</span></h1>
+<p>Explore the world through interactive learning.</p>
+</div>
+<div class="viewer">
+<h2 id="threeDTitle">Planet Earth</h2>
+<div id="threeDObject">🌍</div><br>
+<button class="secondary" onclick="rotate3DObject()">↻ Rotate</button>
+</div>
+<div class="threeD-info">
+<label for="threeDTopic">Choose a learning topic</label><br><br>
+<select id="threeDTopic" onchange="change3DTopic()">
+<option value="earth">Planet Earth</option><option value="heart">Human Heart</option><option value="atom">Atom</option><option value="moon">Moon</option><option value="sun">Sun</option>
+</select>
+<h3 id="threeDTopicTitle">Planet Earth</h3>
+<p id="threeDDescription">Earth is our home planet. It has land, oceans and an atmosphere.</p>
+</div>
+<div class="bottom-back"><button class="secondary" onclick="goBack()">← Back to Home</button></div>
+</div>
+</section>
+
+<div class="fullscreen-answer" id="fullscreenAnswer">
+<div class="fullscreen-top"><button class="secondary" onclick="closeFullScreen()">← Back to Conversation</button></div>
+<div class="fullscreen-content" id="fullscreenContent"></div>
+<div class="fullscreen-actions" id="fullscreenActions"></div>
+</div>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+let classroomRequestNumber=0,homeRequestNumber=0;
+let classroomMessages=[],homeMessages=[];
+let mediaRecorder=null,recordedChunks=[],activeVoiceTarget=null;
+let microphoneStream=null,voiceProcessing=false,speechRecognition=null;
+let recognitionTarget=null,isListening=false,toastTimer=null,threeDRotation=0;
+let fullScreenText="",fullScreenTarget="classroom";
+
+const iconPaths={
+copy:'<rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>',
+up:'<path d="M7 10v11"></path><path d="M15 5.9 14 10h5.5a2 2 0 0 1 2 2.4l-1.5 7a2 2 0 0 1-2 1.6H7V10l4-7a2 2 0 0 1 4 1z"></path>',
+volume:'<path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path>',
+share:'<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path>',
+message:'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"></path>'
+};
+function $(id){return document.getElementById(id)}
+function makeIcon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+iconPaths[name]+'</svg>'}
+function showToast(message){
+$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1800);
+}
+async function copyText(text){
+try{
+if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);
+else{const area=document.createElement("textarea");area.value=text;area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();document.execCommand("copy");area.remove()}
+showToast("Copied!");
+}catch(e){showToast("Could not copy text")}
+}
+async function shareText(text){
+try{if(navigator.share)await navigator.share({title:"PROJECT REALITY",text});else await copyText(text)}
+catch(e){if(e.name!=="AbortError")showToast("Sharing is unavailable")}
+}
+function createActionButton(name,title,handler){
+const b=document.createElement("button");b.type="button";b.title=title;b.setAttribute("aria-label",title);b.innerHTML=makeIcon(name);b.onclick=handler;return b;
+}
+function createExplanationButton(handler){
+const b=document.createElement("button");b.type="button";b.className="explain-button";b.textContent="Get More";b.onclick=handler;return b;
+}
+
+/* COMPOSER AUTO HEIGHT */
+function fitComposer(textarea){
+if(!textarea)return;
+textarea.style.height="35px";
+textarea.style.height=Math.min(textarea.scrollHeight,110)+"px";
+}
+["topicInput","homeFollowInput","followUpInput"].forEach(id=>{
+$(id).addEventListener("input",()=>fitComposer($(id)));
+});
+
+/* NAVIGATION */
+function updateNavigation(active){
+$("nav2D").classList.toggle("active",active==="2d");
+$("nav3D").classList.toggle("active",active==="3d");
+}
+function enterLearningMode(){document.body.classList.add("classroom-mode");closeMenu()}
+function showClassroom(){
+stopSpeaking();
+$("home").style.display="none";$("homeChat").classList.remove("active");
+$("threeDExplainer").style.display="none";$("lesson").style.display="block";
+enterLearningMode();updateNavigation("2d");resetTeacherSize();window.scrollTo({top:0,behavior:"smooth"});
+}
+function show3DExplainer(){
+stopSpeaking();
+$("home").style.display="none";$("homeChat").classList.remove("active");
+$("lesson").style.display="none";$("threeDExplainer").style.display="block";
+enterLearningMode();updateNavigation("3d");window.scrollTo({top:0,behavior:"smooth"});
+}
+function showHomePage(){
+stopSpeaking();
+$("lesson").style.display="none";$("threeDExplainer").style.display="none";
+document.body.classList.remove("classroom-mode","teacher-is-compact");
+closeMenu();updateNavigation("");resetTeacherSize();
+if(homeMessages.length){
+$("home").style.display="none";$("homeChat").classList.add("active");
+}else{
+$("homeChat").classList.remove("active");$("home").style.display="block";
+}
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* MENU */
+function toggleMenu(){
+const panel=$("menuPanel"),button=$("menuButton");
+const open=panel.classList.toggle("open");button.setAttribute("aria-expanded",String(open));
+}
+function closeMenu(){$("menuPanel").classList.remove("open");$("menuButton").setAttribute("aria-expanded","false")}
+function menuAction(name){
+closeMenu();alert(name==="Logout"?"Sign in and account features will be connected in a future update.":name+" section will be added in a future update.");
+}
+function signIn(){closeMenu();alert("Sign In will be connected when the account system is added.")}
+
+/* 3D TOPICS */
+const threeDTopics={
+earth:{title:"Planet Earth",icon:"🌍",description:"Earth is our home planet. It has land, oceans and an atmosphere. It is the only known planet to support life."},
+heart:{title:"Human Heart",icon:"❤️",description:"The human heart is a muscular organ that pumps blood throughout the body. It delivers oxygen and nutrients to different organs."},
+atom:{title:"Atom",icon:"⚛️",description:"An atom is the basic building block of matter. It contains protons and neutrons in its nucleus, with electrons around the nucleus."},
+moon:{title:"The Moon",icon:"🌕",description:"The Moon is Earth's natural satellite. It reflects sunlight and influences ocean tides on Earth."},
+sun:{title:"The Sun",icon:"☀️",description:"The Sun is the star at the centre of our solar system. It provides the light and heat that make life on Earth possible."}
+};
+function change3DTopic(){
+const data=threeDTopics[$("threeDTopic").value];if(!data)return;
+$("threeDTitle").textContent=data.title;$("threeDTopicTitle").textContent=data.title;
+$("threeDObject").textContent=data.icon;$("threeDDescription").textContent=data.description;
+threeDRotation=0;$("threeDObject").style.transform="rotateY(0deg) rotateX(0deg)";
+}
+function rotate3DObject(){threeDRotation+=180;$("threeDObject").style.transform="rotateY("+threeDRotation+"deg) rotateX(15deg)"}
+
+/* FILE SELECTION */
+function togglePlusMenu(){$("homePlusMenu").classList.toggle("open")}
+function chooseHomePhoto(){$("homePlusMenu").classList.remove("open");$("photoInput").click()}
+function chooseHomeFile(){$("homePlusMenu").classList.remove("open");$("fileInput").click()}
+function showSelectedFile(input){$("homeFileName").textContent=input.files.length?"Selected: "+input.files[0].name:""}
+
+/* VOICE INPUT */
+function getVoiceHelp(target){
+if(target==="home")return $("homeVoiceHelp");
+if(target==="homeFollow")return $("homeFollowVoiceHelp");
+return $("followVoiceHelp");
+}
+function getMicButton(target){
+if(target==="home")return $("homeMic");
+if(target==="homeFollow")return $("homeFollowMic");
+return $("followMic");
+}
+function getVoiceInput(target){
+if(target==="home")return $("topicInput");
+if(target==="homeFollow")return $("homeFollowInput");
+return $("followUpInput");
+}
+function setVoiceHelp(target,message){const e=getVoiceHelp(target);if(e)e.textContent=message}
+function updateSendButtons(){
+const busy=voiceProcessing||isListening;
+["startButton","homeFollowSend","askButton"].forEach(id=>$(id).disabled=busy);
+}
+function resetVoiceButton(target){
+if(!target)return;
+const b=getMicButton(target);
+if(b){b.classList.remove("recording");b.textContent="🎙";b.disabled=false}
+if(target==="follow"){$("teacherMic").classList.remove("recording");$("teacherMic").textContent="🎙"}
+updateSendButtons();
+}
+function stopMicrophoneTracks(){
+if(microphoneStream){microphoneStream.getTracks().forEach(t=>t.stop());microphoneStream=null}
+}
+async function toggleVoiceInput(target){
+if(voiceProcessing)return;
+if(speechRecognition){if(recognitionTarget===target)speechRecognition.stop();return}
+if(mediaRecorder&&mediaRecorder.state==="recording"){
+if(activeVoiceTarget===target){mediaRecorder.stop();setVoiceHelp(target,"Processing your voice...")}return
+}
+stopSpeaking();
+const input=getVoiceInput(target),button=getMicButton(target),teacherMic=$("teacherMic");
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+input.value="";
+const recognition=new SR();speechRecognition=recognition;recognitionTarget=target;
+isListening=true;recognition.lang="en-US";recognition.continuous=true;recognition.interimResults=true;
+button.classList.add("recording");button.textContent="■";
+if(target==="follow"){teacherMic.classList.add("recording");teacherMic.textContent="■"}
+setVoiceHelp(target,"Listening... Tap the microphone to finish.");
+if(target==="follow")setTeacherStatus("listening");
+updateSendButtons();
+recognition.onresult=event=>{
+let text="";for(let i=0;i<event.results.length;i++)text+=event.results[i][0].transcript+" ";
+input.value=text.trim();fitComposer(input);
+};
+recognition.onerror=event=>{console.error(event.error);setVoiceHelp(target,"Voice recognition issue. Please try again.")};
+recognition.onend=()=>{
+speechRecognition=null;recognitionTarget=null;isListening=false;resetVoiceButton(target);
+setVoiceHelp(target,input.value.trim()?"Ready to send.":"");
+if(target==="follow")setTeacherStatus("ready");
+};
+try{recognition.start()}catch(e){speechRecognition=null;recognitionTarget=null;isListening=false;resetVoiceButton(target)}
+return;
+}
+if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+setVoiceHelp(target,"Voice input is unavailable in this browser.");return;
+}
+try{
+setVoiceHelp(target,"Requesting microphone permission...");
+microphoneStream=await navigator.mediaDevices.getUserMedia({audio:true});
+recordedChunks=[];mediaRecorder=new MediaRecorder(microphoneStream);activeVoiceTarget=target;
+mediaRecorder.ondataavailable=e=>{if(e.data.size)recordedChunks.push(e.data)};
+mediaRecorder.onstop=async()=>{
+const mimeType=mediaRecorder?.mimeType||"audio/webm";
+const blob=new Blob(recordedChunks,{type:mimeType});
+mediaRecorder=null;activeVoiceTarget=null;stopMicrophoneTracks();resetVoiceButton(target);
+await processVoiceRecording(blob,target);
+};
+mediaRecorder.start();button.classList.add("recording");button.textContent="■";
+if(target==="follow"){teacherMic.classList.add("recording");teacherMic.textContent="■"}
+setVoiceHelp(target,"Recording... Tap the microphone to finish.");
+}catch(e){
+stopMicrophoneTracks();mediaRecorder=null;resetVoiceButton(target);setVoiceHelp(target,"Please allow microphone access.");
+}
+}
+async function processVoiceRecording(blob,target){
+voiceProcessing=true;updateSendButtons();setVoiceHelp(target,"Understanding your voice...");
+try{
+const base64=await new Promise((resolve,reject)=>{
+const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=reject;r.readAsDataURL(blob);
+});
+const response=await fetch("/api/voice",{
+method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({audio:base64,mimeType:blob.type||"audio/webm"})
+});
+const data=await response.json();
+if(!response.ok)throw new Error(data.error||"Voice processing failed.");
+const question=String(data.question||"").trim();
+if(!question)throw new Error("I couldn't understand that recording.");
+getVoiceInput(target).value=question;fitComposer(getVoiceInput(target));setVoiceHelp(target,"Ready to send.");
+}catch(e){setVoiceHelp(target,e.message||"Voice processing failed.")}
+finally{voiceProcessing=false;resetVoiceButton(target);updateSendButtons()}
+}
+
+/* TEACHER STATUS */
+function setTeacherStatus(status){
+const avatar=$("humanAvatar"),box=$("teacherStatus");if(!avatar||!box)return;
+avatar.classList.toggle("speaking",status==="speaking");
+box.classList.remove("speaking","thinking","listening");
+if(["speaking","thinking","listening"].includes(status))box.classList.add(status);
+const messages={speaking:"Speaking",thinking:"Thinking...",listening:"Listening...",ready:"Ready to talk"};
+$("teacherStatusText").textContent=messages[status]||messages.ready;
+}
+
+/* FORMAT ANSWER */
+function formatLesson(text){
+const container=document.createElement("div");
+const lines=String(text).replace(/\r\n/g,"\n").replace(/\r/g,"\n").replace(/\\n/g,"\n").split("\n");
+const headings=["Topic Title","Definition","Main Points","Main Function","Short Summary"];
+let topicNext=false;
+for(const original of lines){
+let line=original.trim();if(!line||/^---+$/.test(line))continue;
+line=line.replace(/^#{1,6}\s*/,"").trim();
+const clean=line.replace(/^\*\*(.*?)\*\*:?$/,"$1").replace(/:$/,"").trim();
+if(headings.some(h=>h.toLowerCase()===clean.toLowerCase())){
+if(clean.toLowerCase()==="topic title")topicNext=true;
+const h=document.createElement("div");h.className="lesson-heading";h.textContent=clean;container.appendChild(h);continue;
+}
+if(topicNext){
+const t=document.createElement("div");t.className="lesson-topic-title";t.textContent=clean.replace(/\*\*/g,"");container.appendChild(t);topicNext=false;continue;
+}
+const point=line.match(/^(\d+)[.)]\s*(.*)$/);
+if(point){
+const p=document.createElement("div");p.className="lesson-point";p.textContent=point[1]+". "+point[2].replace(/\*\*/g,"");container.appendChild(p);continue;
+}
+const bold=line.match(/^\*\*(.+)\*\*$/);
+if(bold){
+const t=document.createElement("div");t.className="lesson-topic-title";t.textContent=bold[1];container.appendChild(t);continue;
+}
+const p=document.createElement("p");p.className="lesson-paragraph";p.textContent=line.replace(/\*\*/g,"");container.appendChild(p);
+}
+return container;
+}
+function cleanSpeechText(text){
+return String(text).replace(/\r\n/g,"\n").replace(/\r/g,"\n").replace(/\\n/g,"\n")
+.replace(/^\s*#{1,6}\s*/gm,"").replace(/\*\*/g,"")
+.replace(/^\s*(Topic Title|Definition|Main Points|Main Function|Short Summary)\s*:?\s*/gim,"")
+.replace(/^\s*[-=]{3,}\s*$/gm,"").replace(/\n{2,}/g,"\n").trim();
+}
+
+/* HOME CHAT: TEXT ONLY */
+function appendHomeMessage(role,text){
+const container=$("homeChatMessages");
+if(role==="user"){
+const bubble=document.createElement("div");bubble.className="home-message home-user-message";
+bubble.textContent=text;container.appendChild(bubble);
+}else{
+const group=document.createElement("div");group.className="home-assistant-group";
+const answer=document.createElement("div");answer.className="home-assistant-message";
+answer.appendChild(formatLesson(text));group.appendChild(answer);
+const actions=document.createElement("div");actions.className="home-actions";
+actions.append(
+createActionButton("copy","Copy",()=>copyText(cleanSpeechText(text))),
+createActionButton("up","Like",e=>{e.currentTarget.classList.toggle("active");showToast("Thanks for your feedback!")}),
+createActionButton("share","Share",()=>shareText(cleanSpeechText(text))),
+createActionButton("message","Open",()=>openFullScreen(text,"home")),
+createExplanationButton(()=>requestDeepExplanation("home"))
+);
+group.appendChild(actions);container.appendChild(group);
+}
+container.scrollTop=container.scrollHeight;
+}
+
+/* CLASSROOM CHAT: AUDIO ACTIONS */
+function appendChatMessage(role,text){
+const container=$("lessonDescription");
+if(role==="user"){
+const bubble=document.createElement("div");bubble.className="chat-message student-message";
+const content=document.createElement("div");content.textContent=text;bubble.appendChild(content);container.appendChild(bubble);
+}else{
+const group=document.createElement("div");group.className="assistant-message-group";
+const bubble=document.createElement("div");bubble.className="chat-message teacher-response";
+const answer=document.createElement("div");answer.className="answer-content";
+answer.appendChild(formatLesson(text));answer.onclick=()=>openFullScreen(text,"classroom");
+bubble.appendChild(answer);group.appendChild(bubble);
+const actions=document.createElement("div");actions.className="chat-actions";
+actions.append(
+createActionButton("copy","Copy",()=>copyText(cleanSpeechText(text))),
+createActionButton("up","Like",e=>{e.currentTarget.classList.toggle("active");showToast("Thanks for your feedback!")}),
+createActionButton("volume","Read aloud",()=>speakText(text)),
+createActionButton("share","Share",()=>shareText(cleanSpeechText(text))),
+createActionButton("message","Open",()=>openFullScreen(text,"classroom")),
+createExplanationButton(()=>requestDeepExplanation("classroom"))
+);
+group.appendChild(actions);container.appendChild(group);
+}
+container.scrollTop=container.scrollHeight;
+}
+
+/* FULLSCREEN ANSWER */
+function openFullScreen(text,target="classroom"){
+fullScreenText=text;fullScreenTarget=target;
+const content=$("fullscreenContent");content.replaceChildren();content.appendChild(formatLesson(text));
+const actions=$("fullscreenActions");actions.replaceChildren();
+actions.append(
+createActionButton("copy","Copy",()=>copyText(cleanSpeechText(text))),
+createActionButton("share","Share",()=>shareText(cleanSpeechText(text)))
+);
+if(target==="classroom")actions.append(createActionButton("volume","Read aloud",()=>speakText(text)));
+actions.append(createExplanationButton(()=>{closeFullScreen();requestDeepExplanation(target)}));
+$("fullscreenAnswer").classList.add("open");
+}
+function closeFullScreen(){$("fullscreenAnswer").classList.remove("open")}
+
+/* API: KEEP HOME AND CLASSROOM HISTORIES SEPARATE */
+async function requestAI(mode, target) {
+    const isHome = target === "home";
+    const messages = isHome ? homeMessages : classroomMessages;
+
+    const requestNumber = isHome
+        ? ++homeRequestNumber
+        : ++classroomRequestNumber;
+
+    const isCurrent = () =>
+        requestNumber === (
+            isHome ? homeRequestNumber : classroomRequestNumber
+        );
+
+    if (!isHome) setTeacherStatus("thinking");
+
+    if (isHome) {
+        $("homeFollowSend").disabled = true;
+    } else {
+        $("askButton").disabled = true;
+        $("startButton").disabled = true;
+    }
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ mode, messages })
+        });
+
+       const responseText = await response.text();
+
+let data;
+
+try {
+    data = JSON.parse(responseText);
+} catch {
+    data = { reply: responseText };
+}if (!response.ok) {
+    throw new Error(data.error || data.reply || "AI request failed.");
+}
+
+        if (!data.reply) {
+            throw new Error("No answer was returned.");
+        }
+
+        if (!isCurrent()) return;
+
+        messages.push({
+            role: "assistant",
+            content: data.reply
+        });
+
+        if (isHome) {
+            appendHomeMessage("assistant", data.reply);
+        } else {
+            appendChatMessage("assistant", data.reply);
+            speakText(data.reply);
+        }
+
+    } catch (error) {
+        if (!isCurrent()) return;
+
+        console.error("PROJECT REALITY chat error:", error);
+
+        const message = "Sorry, I couldn't respond. " + error.message;
+
+        if (isHome) {
+            const errorMessage = document.createElement("div");
+            errorMessage.className =
+                "home-message home-assistant-message";
+            errorMessage.textContent = message;
+
+            $("homeChatMessages").appendChild(errorMessage);
+            $("homeChatMessages").scrollTop =
+                $("homeChatMessages").scrollHeight;
+
+        } else {
+            const bubble = document.createElement("div");
+            bubble.className = "chat-message teacher-response";
+            bubble.textContent = message;
+
+            $("lessonDescription").appendChild(bubble);
+            setTeacherStatus("ready");
+        }
+
+    } finally {
+        if (isCurrent()) {
+            if (isHome) {
+                $("homeFollowSend").disabled = false;
+            } else {
+                $("askButton").disabled = false;
+                $("startButton").disabled = false;
+            }
+        }
+    }
+}
+
+
+/* START HOME TEXT CHAT */
+async function startHomeChat(){
+if(voiceProcessing||isListening)return;
+const input=$("topicInput"),message=input.value.trim();
+if(!message){input.focus();showToast("Please enter a question first.");return}
+stopSpeaking();
+homeRequestNumber++;
+homeMessages=[];
+$("homeChatMessages").replaceChildren();
+homeMessages.push({role:"user",content:message});
+$("home").style.display="none";$("homeChat").classList.add("active");
+$("lesson").style.display="none";$("threeDExplainer").style.display="none";
+document.body.classList.remove("classroom-mode");
+updateNavigation("");closeMenu();
+$("homePlusMenu").classList.remove("open");
+appendHomeMessage("user",message);
+input.value="";fitComposer(input);
+$("homeFollowInput").value="";
+window.scrollTo({top:0,behavior:"smooth"});
+await requestAI("short","home");
+}
+
+/* HOME FOLLOW-UP */
+async function sendHomeFollowUp(){
+if(voiceProcessing||isListening)return;
+const input=$("homeFollowInput"),question=input.value.trim();
+if(!question){input.focus();return}
+input.value="";fitComposer(input);
+homeMessages.push({role:"user",content:question});
+appendHomeMessage("user",question);
+await requestAI("short","home");
+}
+
+/* CLASSROOM START AND FOLLOW-UP */
+async function startLesson(){
+if(voiceProcessing||isListening)return;
+const input=$("topicInput"),message=input.value.trim();
+if(!message){input.focus();showToast("Please enter a question first.");return}
+stopSpeaking();classroomMessages=[];$("lessonDescription").replaceChildren();
+showClassroom();
+$("followUpInput").value="";fitComposer($("followUpInput"));
+classroomMessages.push({role:"user",content:message});
+appendChatMessage("user",message);
+input.value="";fitComposer(input);
+await requestAI("short","classroom");
+}
+async function askFollowUp(){
+if(voiceProcessing||isListening)return;
+const input=$("followUpInput"),question=input.value.trim();
+if(!question){input.focus();return}
+input.value="";fitComposer(input);
+classroomMessages.push({role:"user",content:question});
+appendChatMessage("user",question);
+await requestAI("short","classroom");
+}
+
+/* GET MORE: USE THE ACTUAL EXISTING TOPIC */
+function getConversationTopic(messages){
+const userMessages=messages.filter(m=>m.role==="user"&&m.content);
+if(!userMessages.length)return "";
+// Prefer the original question, not the automatic Get More instruction.
+return String(userMessages[0].content)
+.replace(/^Please explain this topic in more detail\.?$/i,"")
+.trim();
+}
+async function requestDeepExplanation(target="classroom"){
+if(voiceProcessing||isListening)return;
+const isHome=target==="home";
+const messages=isHome?homeMessages:classroomMessages;
+if(!messages.length){showToast("Start a topic before asking for more detail.");return}
+stopSpeaking();
+const topic=getConversationTopic(messages);
+const deepPrompt=topic
+?`Please continue explaining the topic we have already been discussing: "${topic}". Use the conversation history above as context. Do not ask me to choose or name a topic again. Give me a genuinely deeper, detailed, step-by-step explanation. Explain the key concepts, how they work, why they matter, and provide clear examples. Build on the previous answer instead of repeating it.`
+:"Please expand on the topic in our conversation above. Use the existing conversation history to identify the topic. Do not ask me to name the topic again. Give a deeper step-by-step explanation with clear examples.";
+messages.push({role:"user",content:deepPrompt});
+if(isHome){
+appendHomeMessage("user","Please explain this topic in more detail.");
+await requestAI("deep","home");
+}else{
+appendChatMessage("user","Please explain this topic in more detail.");
+await requestAI("deep","classroom");
+}
+}
+
+/* TEXT TO SPEECH: CLASSROOM ONLY */
+function speakText(text){
+if(!("speechSynthesis"in window)){setTeacherStatus("ready");return}
+window.speechSynthesis.cancel();
+const clean=cleanSpeechText(text);if(!clean)return;
+const speech=new SpeechSynthesisUtterance(clean);
+const voices=window.speechSynthesis.getVoices();
+const voice=voices.find(v=>v.name.toLowerCase().includes("samantha"));
+if(voice)speech.voice=voice;
+speech.lang="en-US";speech.rate=.95;speech.pitch=1;speech.volume=1;
+speech.onstart=()=>setTeacherStatus("speaking");
+speech.onend=()=>setTeacherStatus("ready");
+speech.onerror=()=>setTeacherStatus("ready");
+window.speechSynthesis.speak(speech);
+}
+function stopSpeaking(){
+if("speechSynthesis"in window)window.speechSynthesis.cancel();
+const a=$("humanAvatar"),b=$("teacherStatus");
+if(a)a.classList.remove("speaking");
+if(b)b.classList.remove("speaking");
+if($("teacherStatus"))setTeacherStatus("ready");
+}
+
+/* TEACHER SIZE AND SCROLL */
+const conversationBox=$("lessonDescription");
+const teacherFrame=$("teacherFrame");
+const teacherStage=teacherFrame.querySelector(".teacher-stage");
+const teacherAvatar=$("humanAvatar");
+const teacherSpacer=$("teacherSpacer");
+function resetTeacherSize(){
+teacherFrame.classList.remove("compact");
+document.body.classList.remove("teacher-is-compact");
+teacherSpacer.classList.remove("active");teacherSpacer.style.height="0px";
+teacherStage.style.height="";teacherAvatar.style.transform="";
+}
+function updateTeacherSize(){
+if($("lesson").style.display==="none")return;
+const isMobile=window.matchMedia("(max-width:600px)").matches;
+const scrolled=conversationBox.scrollTop>1;
+const alreadyCompact=teacherFrame.classList.contains("compact");
+if(scrolled&&!alreadyCompact){
+teacherSpacer.style.height=teacherFrame.offsetHeight+"px";
+teacherSpacer.classList.add("active");
+}
+if(!scrolled&&alreadyCompact){
+teacherSpacer.classList.remove("active");teacherSpacer.style.height="0px";
+}
+teacherFrame.classList.toggle("compact",scrolled);
+document.body.classList.toggle("teacher-is-compact",scrolled);
+if(scrolled){
+teacherStage.style.height=isMobile?"112px":"145px";
+teacherAvatar.style.transform=isMobile?"scale(.22)":"scale(.25)";
+}else{
+teacherStage.style.height=isMobile?"330px":Math.max(360,Math.min(window.innerHeight*.52,530))+"px";
+teacherAvatar.style.transform=isMobile?"scale(.85)":"scale(.9)";
+}
+}
+
+/* STOP RECORDING */
+function stopRecordingIfActive(){
+if(speechRecognition){
+try{speechRecognition.onend=null;speechRecognition.stop()}catch(e){}
+speechRecognition=null;recognitionTarget=null;isListening=false;
+}
+if(mediaRecorder&&mediaRecorder.state==="recording"){
+mediaRecorder.onstop=null;mediaRecorder.stop();mediaRecorder=null;activeVoiceTarget=null;
+}
+stopMicrophoneTracks();
+}
+
+/* RETURN HOME WITHOUT DELETING EITHER CHAT */
+function goBack(){
+classroomRequestNumber++;
+stopSpeaking();stopRecordingIfActive();
+voiceProcessing=false;closeFullScreen();
+$("lesson").style.display="none";$("threeDExplainer").style.display="none";
+$("followUpInput").value="";fitComposer($("followUpInput"));
+$("followVoiceHelp").textContent="";
+resetVoiceButton("home");resetVoiceButton("homeFollow");resetVoiceButton("follow");
+setTeacherStatus("ready");
+showHomePage();
+}
+
+/* RESTORE A TRANSFERRED CLASSROOM CONVERSATION */
+function loadHomepageConversation(){
+const savedConversation=sessionStorage.getItem("realityConversation");
+const savedAnswer=sessionStorage.getItem("realityAnswer");
+if(!savedConversation||!savedAnswer)return;
+try{
+const savedMessages=JSON.parse(savedConversation);
+if(!Array.isArray(savedMessages)||!savedMessages.length)return;
+classroomMessages=savedMessages;
+showClassroom();
+$("lessonDescription").replaceChildren();
+classroomMessages.forEach(message=>{
+if(message.role==="user")appendChatMessage("user",message.content);
+else if(message.role==="assistant")appendChatMessage("assistant",message.content);
+});
+sessionStorage.removeItem("realityConversation");
+sessionStorage.removeItem("realityQuestion");
+sessionStorage.removeItem("realityAnswer");
+speakText(savedAnswer);
+}catch(error){console.error("Homepage conversation transfer error:",error)}
+}
+
+/* KEYBOARD AND PAGE EVENTS */
+conversationBox.addEventListener("scroll",updateTeacherSize,{passive:true});
+window.addEventListener("resize",updateTeacherSize);
+$("topicInput").addEventListener("keydown",e=>{
+if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();startHomeChat()}
+});
+$("homeFollowInput").addEventListener("keydown",e=>{
+if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendHomeFollowUp()}
+});
+$("followUpInput").addEventListener("keydown",e=>{
+if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();askFollowUp()}
+});
+document.addEventListener("click",e=>{
+if(!e.target.closest(".menu-wrap"))closeMenu();
+if(!e.target.closest(".plus-wrap"))$("homePlusMenu").classList.remove("open");
+});
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"){
+closeMenu();$("homePlusMenu").classList.remove("open");
+if($("fullscreenAnswer").classList.contains("open"))closeFullScreen();
+}
+});
+
+/* INITIALIZE */
+updateTeacherSize();
+loadHomepageConversation();
+</script>
+</body>
+</html>
