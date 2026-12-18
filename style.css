@@ -1,9 +1,19 @@
+
+/* =================================
+   PROJECT REALITY - MAIN DESIGN
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     background-color: #101827;
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
     padding: 60px;
+    margin: 0;
 }
 
 h1 {
@@ -28,12 +38,76 @@ button {
     font-size: 18px;
     cursor: pointer;
     transition: 0.3s;
-box-shadow: 0 0 20px #2563eb;
+    box-shadow: 0 0 20px #2563eb;
 }
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
 .tagline {
     color: #38bdf8;
     font-size: 14px;
     letter-spacing: 4px;
     margin-top: 15px;
-} 
- 
+}
+
+/* =================================
+   TABLET DESIGN
+================================= */
+
+@media screen and (max-width: 768px) {
+    body {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    p {
+        font-size: 17px;
+    }
+}
+
+/* =================================
+   MOBILE DESIGN
+================================= */
+
+@media screen and (max-width: 480px) {
+    body {
+        padding: 20px 15px;
+        overflow-x: hidden;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 30px;
+        line-height: 1.3;
+    }
+
+    h2 {
+        font-size: 20px;
+        line-height: 1.4;
+    }
+
+    p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    button {
+        padding: 12px 22px;
+        font-size: 16px;
+        max-width: 100%;
+    }
+
+    .tagline {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+}

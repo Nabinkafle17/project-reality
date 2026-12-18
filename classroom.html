@@ -1095,8 +1095,199 @@ if($("fullscreenAnswer").classList.contains("open"))closeFullScreen();
 });
 
 /* INITIALIZE */
+
 updateTeacherSize();
 loadHomepageConversation();
+
+/* =========================================
+   PROJECT REALITY - GEMINI LIVE AI TEACHER
+========================================= */
+
+</script>
+
+<script type="module">
+import {
+  GoogleGenAI,
+  InteractionWebRTCTransport
+} from "https://esm.sh/@google/genai@3.11.1";
+
+let liveSession = null;
+let liveStream = null;
+let liveMuted = false;
+let liveConnecting = false;
+let liveGeneration = 0;
+
+const liveAudio = document.createElement("audio");
+liveAudio.autoplay = true;
+liveAudio.playsInline = true;
+liveAudio.style.display = "none";
+document.body.appendChild(liveAudio);
+
+async function connectLiveTeacher() {
+  if (liveSession || liveConnecting) return;
+
+  liveConnecting = true;
+  const generation = ++liveGeneration;
+  setTeacherStatus("thinking");
+
+  try {
+    const response = await fetch("/api/live/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({})
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not create AI Teacher session.");
+    }
+
+    const { interactionId, authToken } = await response.json();
+
+    if (generation !== liveGeneration) return;
+
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true
+      }
+    });
+
+    if (generation !== liveGeneration) {
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
+
+    liveStream = stream;
+
+    const clientAI = new GoogleGenAI({
+      apiKey: authToken,
+      apiVersion: "v1beta"
+    });
+
+    const transport = new InteractionWebRTCTransport({
+      mediaStream: stream,
+      audioElement: liveAudio
+    });
+
+    const session = await clientAI.interactions.connect(
+      interactionId,
+      {
+        transport,
+        api_version: "v1beta"
+      },
+      { timeout_ms: 30000 }
+    );
+
+    if (generation !== liveGeneration) {
+      session.detach();
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
+
+    liveSession = session;
+    liveMuted = false;
+    setTeacherStatus("listening");
+
+    await session.send(
+      "Greet the student warmly as the PROJECT REALITY AI Teacher. Introduce yourself briefly and invite the student to ask a question."
+    );
+
+    (async () => {
+      try {
+        for await (const event of session.receive()) {
+          if (generation !== liveGeneration) break;
+
+          if (event.event_type === "interaction.requires_reconnection") {
+            await stopLiveTeacher();
+            break;
+          }
+        }
+      } catch (error) {
+        if (generation === liveGeneration) {
+          console.error("Live session ended:", error);
+          await stopLiveTeacher();
+        }
+      }
+    })();
+
+  } catch (error) {
+    console.error("Live Teacher connection:", error);
+    setTeacherStatus("ready");
+    alert("AI Teacher connection failed: " + error.message);
+  } finally {
+    liveConnecting = false;
+  }
+}
+
+async function stopLiveTeacher() {
+  liveGeneration++;
+
+  const session = liveSession;
+  liveSession = null;
+
+  if (session) {
+    try {
+      session.detach();
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  if (liveStream) {
+    liveStream.getTracks().forEach(track => track.stop());
+    liveStream = null;
+  }
+
+  liveAudio.pause();
+  liveMuted = false;
+  setTeacherStatus("ready");
+}
+
+const originalShowClassroom = window.showClassroom;
+
+window.showClassroom = function() {
+  originalShowClassroom();
+  connectLiveTeacher();
+};
+
+const originalToggleVoiceInput = window.toggleVoiceInput;
+
+window.toggleVoiceInput = async function(target) {
+  if (target !== "follow") {
+    return originalToggleVoiceInput(target);
+  }
+
+  if (!liveSession) {
+    await connectLiveTeacher();
+    return;
+  }
+
+  liveMuted = !liveMuted;
+  liveSession.transport.setAudioEnabled(!liveMuted);
+
+  const mic = document.getElementById("teacherMic");
+
+  if (mic) {
+    mic.textContent = liveMuted ? "🎙" : "■";
+    mic.classList.toggle("recording", !liveMuted);
+  }
+
+  setTeacherStatus(liveMuted ? "ready" : "listening");
+};
+
+const originalGoBack = window.goBack;
+
+if (typeof originalGoBack === "function") {
+  window.goBack = function() {
+    stopLiveTeacher();
+    originalGoBack();
+  };
+}
+
+window.addEventListener("beforeunload", () => {
+  stopLiveTeacher();
+});
 </script>
 </body>
 </html>
